@@ -1,8 +1,27 @@
-# Top Lords AI Assistant
+# Top Lords AI Assistant v1.2
 
-An independent browser-only fan planner with a hero collection (35 entries including Castle Master), editable levels and stars, non-repeating sequential squad suggestions, estimated faction bonuses, three scoring modes, local backup/restore, image previews and a resource calculator.
+Independent browser-only strategy planner. No external API or game connection required.
 
-## Run
-Open `index.html` in a browser. No installation, account, API key or external service needed. For free GitHub Pages hosting, enable Pages from the `main` branch, root directory. The source does not contain player data; keep personal screenshots and backup JSON out of public Git commits.
+## Features
+- 35 hero versions including Castle Master; base/promoted versions remain distinct, but the same named hero cannot repeat in a formation or plan.
+- 15 original UR hero versions have paraphrased qualitative skill effects and guide-based upgrade priorities. Other exact versions are explicitly unverified; no invented skill effects.
+- Editable hero level, fractional stars, four skill levels, four gear slots (level and personal 0–5 quality rating), optional shown power, exclusion and notes.
+- Balanced PvE, single-target boss, multiple-enemy PvE and PvP weighting; standard 2-tank formation and clearly experimental 1-tank formation.
+- Joint bounded beam search for up to three non-overlapping squads, with faction adjustments, score breakdown, alternative lineups and upgrade focus. Maximizes squad count first, then estimated combined score; not a guarantee of exact global optimum.
+- Local roster/resource persistence, v1/v2 JSON restore, screenshot previews and mobile-friendly hero cards.
 
-The scoring system is a heuristic, not the game's exact formula or a battle simulator. Screenshot AI recognition, real-time game integration and cross-device synchronization are not implemented. Hero names, rarities, factions and roles should be verified in-game. Reference: Top Lords Wiki and Top Lords Intel. The implementation and styling were written independently without copying the third-party builder's source or artwork.
+## Run / test
+Serve this directory statically (or open index.html with engine.js and app.js in the same directory). Enable GitHub Pages from main / root. No build step.
+
+Run `node test-engine.js` to check normalized inputs, equipment/skill scoring, factions, distinct heroes, all modes and formation options.
+
+## Limitations
+Scoring weights, provisional formation rules and faction bonuses are planning assumptions, not official game formulas. The King receives no faction adoption on a tie until in-game behavior is confirmed. Gear quality is a personal rating, not a game rarity. Screenshot OCR, boss mechanics, real battle simulation and device sync are not implemented. Verify skill effects and actual upgrade values in-game. No private player data is sent to GitHub; keep your backups and screenshots out of public commits.
+
+## References
+- https://toplordswiki.com/heroes/ (hero catalog)
+- https://www.toplordsintel.com/guides/hero-priorities (qualitative skill effects and role advice)
+- https://www.toplordsintel.com/guides/hero-skill-upgrades (skill priority)
+- https://www.toplordsintel.com/guides/faction-buffs (faction concepts)
+
+Original implementation, no copied third-party UI or game artwork.
