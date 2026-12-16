@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),B=require('./boss-engine'),E=require('./engine');
+const hero=(id,role='Attack',name=id)=>({id,name,role,atk:1000,hp:2000,basic:{pct:100,cd:1,targets:2,status:'damage',type:'martial',targetMode:'distinct'},active:{pct:200,cd:10,targets:6,status:'damage',type:'tactical',targetMode:'repeat'},personalDamagePct:20,monsterDamagePct:10,targetVulnerabilityPct:0,targetVulnerabilitySeconds:0});
+const h=hero('x');assert.equal(B.heroScore(h,{enemies:1}).raw,2200);assert.equal(B.heroScore(h,{enemies:5}).raw,3200);
+assert.equal(B.heroScore({...h,active:{...h.active,status:'locked'}},{enemies:5}).raw,2000);
+assert.ok(Math.abs(B.heroScore(h,{enemies:5,personal:true,monster:true}).score-4224)<1e-8);
+const heroes=Array.from({length:21},(_,i)=>hero(String(i),i<3?'Tank':'Attack'));
+assert.equal(B.rank(heroes,{enemies:5}).count,20349);
+assert.ok(B.rank(heroes,{minTank:2}).top.every(x=>x.members.filter(id=>Number(id)<3).length>=2));
+const r={boss:'Tusk Butcher',members:['a','b','c','d','e'],conditions:'same',formationKnown:true,troops:1000,damage:100,id:'1'};
+assert.equal(B.measured([r,{...r,id:'2',damage:200}],'Tusk Butcher')[0].median,150);
+assert.equal(B.measured([{...r,conditions:''},{...r,id:'2',conditions:''}],'Tusk Butcher').length,2);
+assert.equal(B.measured([r,{...r,id:'2',members:['b','a','c','d','e']}],'Tusk Butcher').length,2);
+assert.equal(B.measured([r,{...r,id:'2',troops:999}],'Tusk Butcher').length,2);
+assert.throws(()=>B.validate({format:'tl-boss-v1',heroes:[],logs:[r]},E.catalog));
+console.log('Boss engine checks passed.');

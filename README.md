@@ -1,4 +1,4 @@
-# Top Lords AI Assistant v1.3
+# Top Lords AI Assistant v1.4
 
 Independent browser-only strategy planner. No external API or game connection required.
 
@@ -18,7 +18,7 @@ Serve this directory statically (or open index.html with engine.js and app.js in
 Run `node test-engine.js` to check normalized inputs, equipment/skill scoring, factions, distinct heroes, all modes and formation options.
 
 ## Limitations
-Scoring weights, provisional formation rules and faction bonuses are planning assumptions, not official game formulas. The King receives no faction adoption on a tie until in-game behavior is confirmed. Gear quality is a personal rating, not a game rarity. Screenshot OCR, boss mechanics, real battle simulation and device sync are not implemented. Verify skill effects and actual upgrade values in-game. No private player data is sent to GitHub; keep your backups and screenshots out of public commits.
+Scoring weights, provisional formation rules and faction bonuses are planning assumptions, not official game formulas. The King receives no faction adoption on a tie until in-game behavior is confirmed. Gear quality is a personal rating, not a game rarity. Screenshot OCR, verified boss defense formulas, real battle simulation and device sync are not implemented. Boss Lab compares observed skill values and logs without predicting exact damage. Verify skill effects and actual upgrade values in-game. No private player data is sent to GitHub; keep your backups and screenshots out of public commits.
 
 ## References
 - https://toplordswiki.com/heroes/ (hero catalog)
@@ -28,3 +28,6 @@ Scoring weights, provisional formation rules and faction bonuses are planning as
 - https://www.toplordsintel.com/guides/faction-buffs (faction concepts)
 
 Original implementation, no copied third-party UI or game artwork.
+
+## Boss Lab (v1.4)
+Import a private `tl-boss-v1` JSON snapshot (hero stats and observed skill coefficients); the public code includes no player data. The calculator enumerates all distinct five-hero memberships, with zero or more tanks, and separates distinct targets from repeated attacks. Skill output is a relative model, not an actual boss damage prediction. Optional damage passives, monster classification, target vulnerability and Martial/Tactical multipliers are explicitly hypothetical. Gear, stars, crit, troop count, pet stats, actual defensive mechanics, formation effects and survival are not automatically modeled. Real battle reports are retained locally and grouped only when the user confirms comparable conditions. Import/export does not change the existing hero roster. Run `node test-boss.js` for the model tests.
